@@ -171,3 +171,6 @@ if (localStorage.getItem('skipIntro') === 'true' || window.location.hash === '#g
     // Hapus kembali titipan pesannya agar jika web di-refresh manual nanti, intro tetap muncul
     localStorage.removeItem('skipIntro');
 }
+tombol.addEventListener("click", function () {
+  document.body.classList.toggle("dark-mode");
+});

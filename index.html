@@ -68,7 +68,7 @@
 
       *,
       *::before,
-      *::after { 
+      *::after {
         box-sizing: border-box;
       }
 
@@ -79,7 +79,7 @@
       }
 
       html {
-        font-size: 120%; 
+        font-size: 120%;
       }
 
       .hero__line--1,
@@ -1385,6 +1385,40 @@
         max-width: 420px;
       }
 
+      .tools {
+        position: fixed;
+        bottom: 24px; /* Pindah ke pojok kanan bawah seperti v2 */
+        right: 24px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        z-index: 1000;
+      }
+
+      .tools .button,
+      .tools #t {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 16px;
+        border-radius: 10px;
+        border: 1.5px solid #2b2618;
+        background-color: #2b2618;
+        color: #e6c875;
+        font-weight: bold;
+        font-size: 14px;
+        text-decoration: none;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        transition:
+          transform 0.2s ease,
+          opacity 0.2s ease;
+      }
+
+      .tools .button:hover,
+      .tools #t:hover {
+        transform: translateY(-2px);
+      }
       .contact__channels {
         list-style: none;
         margin: 0;
@@ -1616,6 +1650,11 @@
             aria-label="Putra Aditya Prasetiyo Wijaya — beranda"
             >PAW.</a
           >
+          <div class="tools">
+            <a class="button" href="portofolio-v2.html">→ v2</a>
+            <button id="t"></button>
+          </div>
+
           <nav class="nav__menu" aria-label="Menu utama">
             <a href="#home" class="nav__link is-active" aria-current="page"
               >Home</a
@@ -2408,30 +2447,37 @@
           }
 
           (function () {
-    // hanya untuk mouse, bukan layar sentuh, dan hormati pengaturan "kurangi animasi"
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+            // hanya untuk mouse, bukan layar sentuh, dan hormati pengaturan "kurangi animasi"
+            if (
+              !window.matchMedia("(hover: hover) and (pointer: fine)").matches
+            )
+              return;
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+              return;
 
-    var colors = ["#92924d", "#7e6a3e", "#1a1818"];
-    var lx = 0, ly = 0, n = 0;
+            var colors = ["#92924d", "#7e6a3e", "#1a1818"];
+            var lx = 0,
+              ly = 0,
+              n = 0;
 
-    window.addEventListener("pointermove", function (e) {
-      var dx = e.clientX - lx, dy = e.clientY - ly;
-      if (dx * dx + dy * dy < 18 * 18) return; // jarak antar kotak (px)
-      lx = e.clientX;
-      ly = e.clientY;
+            window.addEventListener("pointermove", function (e) {
+              var dx = e.clientX - lx,
+                dy = e.clientY - ly;
+              if (dx * dx + dy * dy < 18 * 18) return; // jarak antar kotak (px)
+              lx = e.clientX;
+              ly = e.clientY;
 
-      var t = document.createElement("span");
-      t.className = "trail";
-      t.style.setProperty("--x", lx + "px");
-      t.style.setProperty("--y", ly + "px");
-      t.style.background = colors[n++ % colors.length];
-      t.addEventListener("animationend", function () {
-        t.remove(); // dibuang setelah selesai supaya tidak menumpuk
-      });
-      document.body.appendChild(t);
-    });
-  })();
+              var t = document.createElement("span");
+              t.className = "trail";
+              t.style.setProperty("--x", lx + "px");
+              t.style.setProperty("--y", ly + "px");
+              t.style.background = colors[n++ % colors.length];
+              t.addEventListener("animationend", function () {
+                t.remove(); // dibuang setelah selesai supaya tidak menumpuk
+              });
+              document.body.appendChild(t);
+            });
+          })();
 
           // Kalau tombolnya <a>, isi link-nya
           if (btn.tagName === "A") {
